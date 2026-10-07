@@ -10,10 +10,10 @@ import Blog from './components/Blog';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 
-if (process.env.NODE_ENV === 'development') {
-  import('vivid-studio').then((v) => v.run());
-  import('vivid-studio/style');
-}
+// if (process.env.NODE_ENV === 'development') {
+//   import('vivid-studio').then((v) => v.run());
+//   import('vivid-studio/style');
+// }
 
 function App() {
   return (
