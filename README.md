@@ -17,6 +17,7 @@ npm run build    # outputs to dist/
 | Experience timeline | `src/data/experience.ts` |
 | Blog posts | `src/content/writing/*.md` (copy `_template.md`) |
 | Projects | `src/content/projects/*.md` |
+| Films | `src/content/films/*.md` (copy `_template.md`) |
 | Colors, fonts | `src/styles/global.css`, `astro.config.mjs` |
 
 Tags on posts and projects are topic slugs from `src/consts.ts`, and each topic gets its own `/topics/<slug>` page automatically.

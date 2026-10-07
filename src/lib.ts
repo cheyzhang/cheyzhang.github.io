@@ -11,6 +11,13 @@ export async function getProjects() {
   return projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+export async function getFilms() {
+  const films = await getCollection('films', ({ data }) => import.meta.env.DEV || !data.draft);
+  return films.sort(
+    (a, b) => Number(b.data.favorite) - Number(a.data.favorite) || (b.data.watched?.valueOf() ?? 0) - (a.data.watched?.valueOf() ?? 0),
+  );
+}
+
 export function topic(slug: string) {
   return TOPICS.find((t) => t.slug === slug);
 }

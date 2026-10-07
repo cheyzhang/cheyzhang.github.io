@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getFilms } from '../lib';
+
+const films = await Promise.all(
+  (await getFilms()).map(async (f) => ({ ...f, Content: (await render(f)).Content })),
+);
+const PLACEHOLDERS = 8;
+
+const stars = (r: number) => '★'.repeat(Math.floor(r)) + (r % 1 ? '½' : '');
+---
+
+<Base title="films" description="movies i love (and have opinions about).">
+  <h1 class="text-3xl font-black tracking-tight mb-2">films <span aria-hidden="true">🎬</span></h1>
+  <p class="text-muted mb-10">movies i love, and a few i have opinions about.</p>
+
+  {
+    films.length > 0 ? (
+      <ul class="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-8">
+        {films.map(({ data, Content }) => (
+          <li>
+            <div class="aspect-[2/3] rounded-xl overflow-hidden bg-pink grid place-items-center relative shadow-sm">
+              {data.poster ? (
+                <Image src={data.poster} alt={`poster for ${data.title}`} widths={[240, 480]} sizes="(min-width: 640px) 170px, 45vw" class="size-full object-cover" />
+              ) : (
+                <span class="text-4xl" aria-hidden="true">🎞️</span>
+              )}
+              {data.favorite && <span class="absolute top-2 right-2 text-xs bg-card rounded-full px-2 py-0.5 font-medium text-pink-ink">fave ♥</span>}
+            </div>
+            <h2 class="font-bold mt-3 leading-snug">{data.title}</h2>
+            <p class="text-xs text-muted mt-0.5">
+              {[data.year, data.director].filter(Boolean).join(' · ')}
+            </p>
+            {data.rating != null && <p class="text-sm text-pink-ink mt-1" aria-label={`${data.rating} out of 5 stars`}>{stars(data.rating)}</p>}
+            <div class="text-sm text-muted mt-2 leading-relaxed [&_a]:link"><Content /></div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <>
+        <ul class="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-8" aria-label="placeholders">
+          {Array.from({ length: PLACEHOLDERS }, (_, i) => (
+            <li aria-hidden="true">
+              <div class="aspect-[2/3] rounded-xl border-2 border-dashed border-pink-ink/30 bg-pink/50 grid place-items-center">
+                <span class="text-3xl opacity-60">{['🎬', '🍿', '🎞️', '📽️'][i % 4]}</span>
+              </div>
+              <div class="h-3.5 w-3/4 rounded-full bg-line mt-3" />
+              <div class="h-2.5 w-1/2 rounded-full bg-line mt-2" />
+            </li>
+          ))}
+        </ul>
+        <p class="text-center text-muted italic mt-10">reviews and favorites coming soon 🍿</p>
+      </>
+    )
+  }
+</Base>

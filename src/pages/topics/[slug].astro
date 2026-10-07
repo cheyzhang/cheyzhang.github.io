@@ -29,14 +29,12 @@ const empty = posts.length === 0 && projects.length === 0;
     <h1 class="text-3xl font-black tracking-tight" style={`color: var(--${t.color}-ink)`}>{t.label}</h1>
     <p class="mt-2 text-lg">{t.blurb}</p>
     {
-      t.elsewhere && (
+      t.more && (
         <a
-          href={t.elsewhere.href}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={t.more.href}
           class="inline-block mt-5 px-4 py-1.5 rounded-full bg-card text-sm font-medium hover:opacity-85 transition-opacity"
         >
-          more on my {t.elsewhere.label} ↗
+          {t.more.label} →
         </a>
       )
     }

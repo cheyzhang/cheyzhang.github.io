@@ -32,4 +32,19 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { writing, projects };
+const films = defineCollection({
+  loader: glob({ base: './src/content/films', pattern: '**/[^_]*.md' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      year: z.number().optional(), // release year
+      director: z.string().optional(),
+      poster: image().optional(),
+      rating: z.number().min(0).max(5).optional(), // half stars ok, e.g. 4.5
+      watched: z.coerce.date().optional(),
+      favorite: z.boolean().default(false),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { writing, projects, films };
