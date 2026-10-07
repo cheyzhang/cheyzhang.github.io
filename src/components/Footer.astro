@@ -1,0 +1,19 @@
+---
+import { LINKS } from '../consts';
+const year = new Date().getFullYear();
+const links = [
+  ['email', LINKS.email],
+  ['linkedin', LINKS.linkedin],
+  ['github', LINKS.github],
+  ['instagram', LINKS.instagram],
+  ['letterboxd', LINKS.letterboxd],
+  ['rss', '/rss.xml'],
+];
+---
+
+<footer class="w-full max-w-3xl mx-auto px-5 sm:px-6 py-10 border-t border-line text-sm text-muted flex flex-wrap gap-x-5 gap-y-2 justify-between">
+  <span class="italic">© cheyenne zhang {year}</span>
+  <ul class="flex flex-wrap gap-x-4 gap-y-1">
+    {links.map(([label, href]) => <li><a href={href} class="hover:text-fg transition-colors">{label}</a></li>)}
+  </ul>
+</footer>

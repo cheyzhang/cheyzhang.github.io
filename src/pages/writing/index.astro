@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import TopicPill from '../../components/TopicPill.astro';
+import { TOPICS } from '../../consts';
+import { getPosts } from '../../lib';
+
+const posts = await getPosts();
+---
+
+<Base title="writing" description="essays and notes on career, tech, travel, food, film, and life.">
+  <h1 class="text-3xl font-black tracking-tight mb-2">writing <span aria-hidden="true">✍️</span></h1>
+  <p class="text-muted mb-6">thoughts on career, tech, travel, food, film, and life — filter by topic below.</p>
+  <div class="flex flex-wrap gap-2 mb-10">
+    {TOPICS.map((t) => <TopicPill slug={t.slug} size="md" />)}
+  </div>
+  {
+    posts.length > 0 ? (
+      <PostList posts={posts} />
+    ) : (
+      <div class="rounded-2xl bg-lavender p-8 text-center">
+        <p class="text-2xl mb-2" aria-hidden="true">🌱</p>
+        <p class="font-bold text-lavender-ink">first posts coming soon</p>
+        <p class="text-sm text-muted mt-1">subscribe via <a href="/rss.xml" class="link">rss</a> to catch them.</p>
+      </div>
+    )
+  }
+</Base>

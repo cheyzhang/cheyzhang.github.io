@@ -1,0 +1,19 @@
+---
+import { topic } from '../lib';
+interface Props { slug: string; size?: 'sm' | 'md' }
+const { slug, size = 'sm' } = Astro.props;
+const t = topic(slug);
+const color = t?.color ?? 'lavender';
+---
+
+<a
+  href={`/topics/${slug}`}
+  class:list={[
+    'inline-flex items-center gap-1 rounded-full font-medium transition-transform hover:-translate-y-px whitespace-nowrap',
+    size === 'sm' ? 'text-xs px-2.5 py-0.5' : 'text-sm px-3 py-1',
+  ]}
+  style={`background: var(--${color}); color: var(--${color}-ink)`}
+>
+  {t?.emoji && <span aria-hidden="true">{t.emoji}</span>}
+  {t?.label ?? slug}
+</a>

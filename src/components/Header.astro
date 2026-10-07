@@ -1,0 +1,46 @@
+---
+import { NAV } from '../consts';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+---
+
+<header class="w-full max-w-3xl mx-auto px-5 sm:px-6 pt-8 pb-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+  <a href="/" class="font-black text-lg tracking-tight mr-auto hover:text-blue-ink transition-colors">
+    cheyenne zhang <span aria-hidden="true">✿</span>
+  </a>
+  <button
+    id="theme-toggle"
+    type="button"
+    aria-label="toggle dark mode"
+    class="sm:order-last size-8 grid place-items-center rounded-full border border-line hover:bg-card transition-colors"
+  >
+    <span class="dark:hidden" aria-hidden="true">☾</span>
+    <span class="hidden dark:inline" aria-hidden="true">☀</span>
+  </button>
+  <nav aria-label="main" class="w-full sm:w-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px]">
+    {
+      NAV.map(({ href, label }) => (
+        <a
+          href={href}
+          aria-current={isActive(href) ? 'page' : undefined}
+          class:list={[
+            'py-1 transition-colors',
+            isActive(href) ? 'hl font-bold [--hl:var(--blue)]' : 'text-muted hover:text-fg',
+          ]}
+        >
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<script>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const el = document.documentElement;
+    const next = el.dataset.theme === 'dark' ? 'light' : 'dark';
+    el.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+</script>

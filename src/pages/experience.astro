@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import TopicPill from '../components/TopicPill.astro';
+import { EXPERIENCE } from '../data/experience';
+import { LINKS, RESUME_URL } from '../consts';
+---
+
+<Base title="experience" description="where i've worked and studied.">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+    <div>
+      <h1 class="text-3xl font-black tracking-tight mb-2">experience <span aria-hidden="true">💼</span></h1>
+      <p class="text-muted">where i've worked and studied.</p>
+    </div>
+    <div class="flex gap-2 text-sm">
+      {RESUME_URL && <a href={RESUME_URL} class="px-4 py-1.5 rounded-full bg-fg text-bg font-medium hover:opacity-85 transition-opacity">résumé (pdf) ↓</a>}
+      <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full border border-line hover:bg-card transition-colors">linkedin ↗</a>
+    </div>
+  </div>
+
+  <ol class="relative border-l-2 border-line ml-2 space-y-10">
+    {
+      EXPERIENCE.map((e, i) => (
+        <li class="pl-7 relative">
+          <span
+            class:list={['absolute -left-[9px] top-1.5 size-4 rounded-full ring-4 ring-bg', i === 0 ? 'bg-blue-ink' : 'bg-blue']}
+            aria-hidden="true"
+          />
+          <p class="text-sm text-muted">
+            {e.when}
+            {e.where && <> · {e.where}</>}
+          </p>
+          <h2 class="text-lg font-bold mt-0.5">
+            {e.role} <span class="font-normal text-muted">@</span> {e.org}
+          </h2>
+          <p class="mt-2 leading-relaxed">{e.summary}</p>
+          {e.tags && <div class="flex flex-wrap gap-1.5 mt-3">{e.tags.map((t) => <TopicPill slug={t} />)}</div>}
+        </li>
+      ))
+    }
+  </ol>
+</Base>

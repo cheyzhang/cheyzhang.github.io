@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Palette: soft pastels (fill) + a deeper "ink" of each for text/links. */
+:root {
+  --bg: #f8f6f0;
+  --card: #ffffff;
+  --fg: #2b2a33;
+  --muted: #6b6a75;
+  --line: #e4e1d8;
+
+  --blue: #bfd7ea;     --blue-ink: #3a76a8;
+  --green: #bfdcbc;    --green-ink: #4b8545;
+  --yellow: #ededa6;   --yellow-ink: #8f7408;
+  --lavender: #e6e6fa; --lavender-ink: #6565c2;
+  --pink: #f6d1dc;     --pink-ink: #b04f73;
+  --peach: #f9dcc4;    --peach-ink: #b0632a;
+}
+
+[data-theme='dark'] {
+  --bg: #1b1a21;
+  --card: #24232b;
+  --fg: #ecebf2;
+  --muted: #a3a2ad;
+  --line: #36353f;
+
+  --blue: #2a3d4d;     --blue-ink: #9cc4e6;
+  --green: #2a3d2a;    --green-ink: #a4d39e;
+  --yellow: #3d3b1f;   --yellow-ink: #e3dc86;
+  --lavender: #33334d; --lavender-ink: #bdbdf5;
+  --pink: #47303a;     --pink-ink: #f0a9c3;
+  --peach: #473426;    --peach-ink: #f2bb8f;
+}
+
+@theme inline {
+  --font-sans: var(--font-redhat), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  --color-blue: var(--blue);         --color-blue-ink: var(--blue-ink);
+  --color-green: var(--green);       --color-green-ink: var(--green-ink);
+  --color-yellow: var(--yellow);     --color-yellow-ink: var(--yellow-ink);
+  --color-lavender: var(--lavender); --color-lavender-ink: var(--lavender-ink);
+  --color-pink: var(--pink);         --color-pink-ink: var(--pink-ink);
+  --color-peach: var(--peach);       --color-peach-ink: var(--peach-ink);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    color-scheme: light;
+  }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  body {
+    @apply font-sans antialiased;
+  }
+  ::selection {
+    background: var(--yellow);
+    color: var(--fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--blue-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Highlighter-pen underline used for keywords, like the old site. */
+.hl {
+  background: linear-gradient(to top, var(--hl, var(--yellow)) 45%, transparent 45%);
+  padding: 0 0.15em;
+  font-weight: 500;
+}
+
+/* Links inside running text */
+@utility link {
+  @apply font-medium underline decoration-2 underline-offset-4 transition-colors;
+  text-decoration-color: var(--line);
+  &:hover {
+    text-decoration-color: var(--blue-ink);
+    color: var(--blue-ink);
+  }
+}
+.now-html a {
+  @apply link;
+}
+
+.prose {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-links: var(--blue-ink);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-quote-borders: var(--lavender);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-code: var(--fg);
+  --tw-prose-hr: var(--line);
+  --tw-prose-captions: var(--muted);
+}

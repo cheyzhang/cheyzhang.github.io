@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import TopicPill from '../../components/TopicPill.astro';
+import { TOPICS } from '../../consts';
+import { getPosts, getProjects } from '../../lib';
+
+export async function getStaticPaths() {
+  const [posts, projects] = await Promise.all([getPosts(), getProjects()]);
+  return TOPICS.map((t) => ({
+    params: { slug: t.slug },
+    props: {
+      t,
+      posts: posts.filter((p) => p.data.tags.includes(t.slug)),
+      projects: projects.filter((p) => p.data.tags.includes(t.slug)),
+    },
+  }));
+}
+
+const { t, posts, projects } = Astro.props;
+const empty = posts.length === 0 && projects.length === 0;
+---
+
+<Base title={t.label} description={t.blurb}>
+  <section class="rounded-3xl p-8 sm:p-10 mb-12" style={`background: var(--${t.color})`}>
+    <p class="text-4xl mb-3" aria-hidden="true">{t.emoji}</p>
+    <h1 class="text-3xl font-black tracking-tight" style={`color: var(--${t.color}-ink)`}>{t.label}</h1>
+    <p class="mt-2 text-lg">{t.blurb}</p>
+    {
+      t.elsewhere && (
+        <a
+          href={t.elsewhere.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block mt-5 px-4 py-1.5 rounded-full bg-card text-sm font-medium hover:opacity-85 transition-opacity"
+        >
+          more on my {t.elsewhere.label} ↗
+        </a>
+      )
+    }
+  </section>
+
+  {posts.length > 0 && (
+    <>
+      <SectionHeading emoji="✍️">writing</SectionHeading>
+      <PostList posts={posts} />
+    </>
+  )}
+
+  {projects.length > 0 && (
+    <>
+      <SectionHeading emoji="🛠️">projects</SectionHeading>
+      <div class="grid sm:grid-cols-2 gap-5">{projects.map((p) => <ProjectCard project={p} />)}</div>
+    </>
+  )}
+
+  {empty && <p class="text-muted italic text-center py-6">nothing here yet — stay tuned 🌱</p>}
+
+  <SectionHeading emoji="🧭">other interests</SectionHeading>
+  <div class="flex flex-wrap gap-2">
+    {TOPICS.filter((o) => o.slug !== t.slug).map((o) => <TopicPill slug={o.slug} size="md" />)}
+  </div>
+</Base>
