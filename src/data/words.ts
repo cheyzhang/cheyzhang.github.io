@@ -33,6 +33,15 @@ export const CARDS: (Word & { pos: string })[] = [
   { c: 'mauve', en: 'why', ipa: '/waɪ/', s: '为什么', py: 'wèi·shén·me', t: '為什麼', zy: 'ㄨㄟˋ ㄕㄣˊ ˙ㄇㄜ', ko: '왜', rr: 'wae', es: 'por qué', esIpa: '/poɾ ˈke/', pos: 'adv.' },
 ];
 
+/** the "when" line under the cards. in vCZ mode it shows 何時 */
+export const WHEN: Word = { c: 'clay', en: 'when', ipa: '/wɛn/', s: '何时', py: 'hé shí', t: '何時', zy: 'ㄏㄜˊ ㄕˊ', ko: '언제', rr: 'eon·je', es: 'cuándo', esIpa: '/ˈkwan.do/' };
+export const WHEN_MIX: Lang = 't';
+export const WHEN_CITIES = [
+  { name: 'seattle', tz: 'America/Los_Angeles' },
+  { name: 'new york / new jersey', tz: 'America/New_York' },
+  { name: 'taipei / shanghai', tz: 'Asia/Taipei' },
+];
+
 /** level-3 game vocab: things from the "why" list that aren't on the cards */
 export const HOBBY_WORDS: Word[] = [
   { c: 'mauve', en: 'film', ipa: '/fɪlm/', s: '电影', py: 'diàn·yǐng', t: '電影', zy: 'ㄉㄧㄢˋ ㄧㄥˇ', ko: '영화', rr: 'yeong·hwa', es: 'película', esIpa: '/peˈli.ku.la/' },

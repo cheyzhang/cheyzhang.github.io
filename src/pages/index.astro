@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Popup from '../components/Popup.astro';
-import { CARDS, MIX, LANG_LABEL, view, size } from '../data/words';
+import { CARDS, MIX, LANG_LABEL, WHEN, WHEN_MIX, WHEN_CITIES, view, size } from '../data/words';
 import { WHY } from '../data/why';
 import { LINKS } from '../consts';
 import palace from '../assets/photos/who-seoul-palace.jpg';
@@ -32,6 +32,7 @@ const STOPS = [
 const X = ['2%', '26%', '8%', '32%', '14%'];
 const DUR = ['5.5s', '6.5s', '6s', '7s', '5s'];
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const when = view(WHEN, WHEN_MIX);
 ---
 
 <Base page="me" stat="4 cards · 0 reviewed" showLang>
@@ -115,10 +116,22 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     }
   </div>
 
+  <section class="when" aria-label="local times">
+    <div class="wword">
+      <span class={`ww ${when.cls}`} id="when-word">{when.word}</span>
+      <span class="wsub"><span class={when.pcls} id="when-pron">{when.pron}</span><span id="when-gloss"> · when</span> · right now</span>
+    </div>
+    <ul class="clocks">
+      {WHEN_CITIES.map((c) => <li>{c.name} <b data-tz={c.tz}>–:––</b></li>)}
+    </ul>
+  </section>
+
   {WHY.map((it, k) => <Popup id={k} title={it.pill} popup={it.popup} />)}
 
   <script>
     import { initCards } from '../scripts/cards';
+    import { initWhen } from '../scripts/when';
     initCards();
+    initWhen();
   </script>
 </Base>
