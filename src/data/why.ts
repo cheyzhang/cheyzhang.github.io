@@ -6,6 +6,9 @@ import campMiasma from '../assets/covers/camp-miasma.jpg';
 import americanHagwon from '../assets/covers/american-hagwon.jpg';
 import soundsOfTheRiver from '../assets/covers/sounds-of-the-river.jpg';
 import chipWar from '../assets/covers/chip-war.jpg';
+import underneathTheTree from '../assets/covers/underneath-the-tree.jpg';
+import dropDead from '../assets/covers/drop-dead.jpg';
+import aiNi from '../assets/covers/ai-ni-dan-shuo-bu-chu-kou.jpg';
 
 /** an optional link at the bottom of a popup */
 export type Go = { href: string; label: string };
@@ -14,6 +17,7 @@ export type Popup =
   | { kind: 'note'; kicker: string; note: string; soft?: boolean; go?: Go }
   | { kind: 'list'; kicker: string; items: { t: string; label?: string; labelClass?: string; sub?: string }[]; go?: Go }
   | { kind: 'films'; kicker: string; items: { t: string; stars: number; img: ImageMetadata; take: string }[] }
+  | { kind: 'songs'; kicker: string; items: { t: string; by: string; img: ImageMetadata; note?: string }[] }
   | { kind: 'books'; kicker: string; items: { t: string; by: string; how: string; pct: number; img: ImageMetadata }[] };
 
 /** set this whenever you update the popups */
@@ -77,10 +81,10 @@ export const WHY: { pill: string; popup: Popup }[] = [
   },
   {
     pill: 'spotifywrappedmaxx',
-    popup: { kind: 'list', kicker: '循环中 · on repeat', items: [
-      { t: 'underneath the tree', label: 'xmas szn!' },
-      { t: 'drop dead' },
-      { t: '愛你但說不出口' },
+    popup: { kind: 'songs', kicker: '循环中 · on repeat', items: [
+      { t: 'underneath the tree', by: 'kelly clarkson', img: underneathTheTree, note: 'xmas szn!' },
+      { t: 'drop dead', by: 'olivia rodrigo', img: dropDead },
+      { t: '愛你但說不出口', by: 'karencici', img: aiNi },
     ] },
   },
   { pill: 'ponder and then write about the meaning of life', popup: { kind: 'note', kicker: '害羞 · a little shy', note: "i'm shy, but ask me about my secret substack!" } },

@@ -179,6 +179,8 @@ dialog[open] { animation: pop .18s ease-out; }
 .lately .sub { color: var(--muted); font-size: 14px; margin-top: 3px; }
 .lately .media { display: flex; gap: 14px; align-items: flex-start; }
 .lately .cover { width: 54px; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 4px; box-shadow: 0 4px 10px -4px rgba(0,0,0,.35); flex-shrink: 0; }
+.lately .cover.sq { width: 48px; aspect-ratio: 1; border-radius: 6px; }
+.lately .song { align-items: center; }
 .lately .note { font-size: 16px; line-height: 1.5; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
 .lately .note.soft { color: var(--muted); font-style: italic; }
 .lately .updated { color: var(--muted); font-size: 12px; margin: 12px 0 0; font-style: italic; }

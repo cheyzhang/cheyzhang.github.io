@@ -46,6 +46,21 @@ const stars = (n: number) => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
     )
   }
   {
+    p.kind === 'songs' && (
+      <ul>
+        {p.items.map((m) => (
+          <li class="media song">
+            <Image class="cover sq" src={m.img} alt={`cover art for ${m.t}`} width={96} />
+            <div style="flex:1">
+              <div class="row"><span class="t">{m.t}</span>{m.note && <span class="label">{m.note}</span>}</div>
+              <div class="sub">{m.by}</div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
     p.kind === 'books' && (
       <ul>
         {p.items.map((b) => (
