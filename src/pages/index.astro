@@ -35,7 +35,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const when = view(WHEN, WHEN_MIX);
 ---
 
-<Base page="me" stat="4 cards · 0 reviewed" showLang>
+<Base page="me" stat="5 cards · 0 reviewed" showLang>
   <p class="hint" id="hint">tap a card to flip it ↓</p>
   <div class="cards">
     {
@@ -46,7 +46,7 @@ const when = view(WHEN, WHEN_MIX);
           <div class="card" role="button" tabindex="0" aria-pressed="false" data-i={i} style={`--c:var(--${w.c});--ink:var(--${w.c}-ink)`} aria-label={`${w.en} card, showing ${v.word}`}>
             <div class="card-inner">
               <div class="face front">
-                <span class="corner">{i + 1} / 4</span>
+                <span class="corner">{i + 1} / 5</span>
                 <span class="chip">{LANG_LABEL[lang]}</span>
                 <div>
                   <div class={`word ${v.cls}`} style={`--size:${size(v)}`}>{v.word}</div>
@@ -114,17 +114,35 @@ const when = view(WHEN, WHEN_MIX);
         );
       })
     }
-  </div>
 
-  <section class="when" aria-label="local times">
-    <div class="wword">
-      <span class={`ww ${when.cls}`} id="when-word">{when.word}</span>
-      <span class="wsub"><span class={when.pcls} id="when-pron">{when.pron}</span><span id="when-gloss"> · when</span> · right now</span>
+    <div class="card when-card" role="button" tabindex="0" aria-pressed="false" data-i="4" style="--c:var(--gold);--ink:var(--gold-ink)" aria-label={`when card, showing ${when.word}`}>
+      <div class="card-inner">
+        <div class="face front">
+          <span class="corner">5 / 5</span>
+          <span class="chip" data-when-chip>{LANG_LABEL[WHEN_MIX]}</span>
+          <div>
+            <div class={`word ${when.cls}`} data-when-word style={`--size:${size(when)}`}>{when.word}</div>
+            <div class={`pron ${when.pcls}`} data-when-pron>{when.pron}</div>
+          </div>
+        </div>
+        <div class="face back">
+          <span class="chip" data-when-chip>{LANG_LABEL[WHEN_MIX]}</span>
+          <div class="entry">
+            <span class={`w ${when.cls}`} data-when-word>{when.word}</span>
+            <span class={`p ${when.pcls}`} data-when-pron>{when.pron}</span>
+            <span class="pos">adv.</span>
+            <span class="gloss" data-when-gloss>when</span>
+          </div>
+          <div class="body">
+            <p class="lead">right now, it's…</p>
+            <ul class="clocks">
+              {WHEN_CITIES.map((c) => <li><b data-tz={c.tz}>–:––</b><span>in {c.name}</span></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
-    <ul class="clocks">
-      {WHEN_CITIES.map((c) => <li>{c.name} <b data-tz={c.tz}>–:––</b></li>)}
-    </ul>
-  </section>
+  </div>
 
   {WHY.map((it, k) => <Popup id={k} title={it.pill} popup={it.popup} />)}
 

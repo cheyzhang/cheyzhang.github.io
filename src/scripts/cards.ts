@@ -3,7 +3,7 @@ import { getMode, onModeChange, zhOf } from './mode';
 import { bumpStreak } from './streak';
 
 function apply(mode: Mode) {
-  document.querySelectorAll<HTMLElement>('.card').forEach((el, i) => {
+  document.querySelectorAll<HTMLElement>('.card:not(.when-card)').forEach((el, i) => {
     const lang = mode === 'mix' ? MIX[i] : mode;
     const v = view(CARDS[i], lang);
     el.querySelectorAll('.chip').forEach((c) => (c.textContent = LANG_LABEL[lang]));
@@ -39,8 +39,8 @@ export function initCards() {
     card.setAttribute('aria-pressed', String(card.classList.contains('flipped')));
     seen.add(card.dataset.i!);
     bumpStreak();
-    if (stat) stat.textContent = `4 cards · ${seen.size} reviewed`;
-    if (hint && seen.size === 4) hint.textContent = 'all reviewed! 加油 · 화이팅! · ¡ánimo! 🎉';
+    if (stat) stat.textContent = `5 cards · ${seen.size} reviewed`;
+    if (hint && seen.size === 5) hint.textContent = 'all reviewed! 加油 · 화이팅! · ¡ánimo! 🎉';
   };
   document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
     card.addEventListener('click', (e) => {

@@ -49,15 +49,19 @@ const FILTERS = ['all', 'tech', 'visual'];
   </div>
 
   <script>
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-pf]');
-    buttons.forEach((b) =>
-      b.addEventListener('click', () => {
-        const f = b.dataset.pf!;
-        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-        document.querySelectorAll<HTMLElement>('.proj').forEach((p) => {
-          p.hidden = f !== 'all' && !p.dataset.tags!.split('|').includes(f);
-        });
-      }),
-    );
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-pf]')];
+    function filter(f: string) {
+      if (!buttons.some((b) => b.dataset.pf === f)) f = 'all';
+      buttons.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.pf === f)));
+      document.querySelectorAll<HTMLElement>('.proj').forEach((p) => {
+        p.hidden = f !== 'all' && !p.dataset.tags!.split('|').includes(f);
+      });
+      const url = new URL(location.href);
+      if (f === 'all') url.searchParams.delete('f'); else url.searchParams.set('f', f);
+      history.replaceState(null, '', url);
+    }
+    buttons.forEach((b) => b.addEventListener('click', () => filter(b.dataset.pf!)));
+    // links like /projects?f=visual open with that filter on
+    filter(new URLSearchParams(location.search).get('f') ?? 'all');
   </script>
 </Base>

@@ -62,6 +62,6 @@ const stars = (n: number) => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
       </ul>
     )
   }
-  {p.kind === 'list' && p.practice && <a class="go" href="/play">practice with me in 玩 play →</a>}
+  {(p.kind === 'list' || p.kind === 'note') && p.go && <a class="go" href={p.go.href}>{p.go.label}</a>}
   {!(p.kind === 'note' && p.soft) && <p class="updated">updated {UPDATED}</p>}
 </template>

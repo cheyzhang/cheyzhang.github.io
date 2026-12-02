@@ -7,9 +7,12 @@ import americanHagwon from '../assets/covers/american-hagwon.jpg';
 import soundsOfTheRiver from '../assets/covers/sounds-of-the-river.jpg';
 import chipWar from '../assets/covers/chip-war.jpg';
 
+/** an optional link at the bottom of a popup */
+export type Go = { href: string; label: string };
+
 export type Popup =
-  | { kind: 'note'; kicker: string; note: string; soft?: boolean }
-  | { kind: 'list'; kicker: string; items: { t: string; label?: string; labelClass?: string; sub?: string }[]; practice?: boolean }
+  | { kind: 'note'; kicker: string; note: string; soft?: boolean; go?: Go }
+  | { kind: 'list'; kicker: string; items: { t: string; label?: string; labelClass?: string; sub?: string }[]; go?: Go }
   | { kind: 'films'; kicker: string; items: { t: string; stars: number; img: ImageMetadata; take: string }[] }
   | { kind: 'books'; kicker: string; items: { t: string; by: string; how: string; pct: number; img: ImageMetadata }[] };
 
@@ -21,7 +24,7 @@ const soon: Popup = { kind: 'note', kicker: '敬请期待 · coming soon', note:
 export const WHY: { pill: string; popup: Popup }[] = [
   {
     pill: 'build random apps',
-    popup: { kind: 'list', kicker: '在做 · building', items: [
+    popup: { kind: 'list', kicker: '在做 · building', go: { href: '/projects?f=tech', label: 'see my tech projects →' }, items: [
       { t: 'this website!', sub: "you're on it" },
       { t: 'polyglot', sub: 'a multilanguage translation app' },
       { t: 'loop & learn', sub: 'a dance video practice app' },
@@ -59,14 +62,14 @@ export const WHY: { pill: string; popup: Popup }[] = [
   { pill: 'log everything i do', popup: { kind: 'note', kicker: '害羞 · a little shy', note: 'ask me about my letterboxd, beli, goodreads…' } },
   {
     pill: 'tell stories through visual media',
-    popup: { kind: 'list', kicker: '故事 · stories', items: [
+    popup: { kind: 'list', kicker: '故事 · stories', go: { href: '/projects?f=visual', label: 'see my visual projects →' }, items: [
       { t: 'untitled', label: 'in development', sub: "a documentary on taiwan's military family villages (眷村)" },
       { t: 'dinnertime', label: 'spring 2020', sub: "a short documentary on food and migration in two families' covid experiences" },
     ] },
   },
   {
     pill: 'learn (natural) languages',
-    popup: { kind: 'list', kicker: '在学 · currently learning', practice: true, items: [
+    popup: { kind: 'list', kicker: '在学 · currently learning', go: { href: '/play', label: 'practice with me in 玩 play →' }, items: [
       { t: 'taiwanese mandarin', sub: 'practicing with locals in taipei' },
       { t: 'korean', sub: 'listening to krnb' },
       { t: 'spanish', sub: "i'm slacking! remind me to practice!" },
@@ -75,7 +78,7 @@ export const WHY: { pill: string; popup: Popup }[] = [
   { pill: 'ponder and then write about the meaning of life', popup: { kind: 'note', kicker: '害羞 · a little shy', note: "i'm shy, but ask me about my secret substack!" } },
   { pill: 'spend time with loved ones', popup: soon },
   { pill: 'eat food with good texture', popup: soon },
-  { pill: 'document life', popup: soon },
+  { pill: 'document life', popup: { kind: 'note', kicker: '照片 · photos', note: 'check out some of my favorite shots', go: { href: '/gallery', label: 'open the gallery →' } } },
   {
     pill: 'be active',
     popup: { kind: 'list', kicker: '现在 · current rotation', items: [
