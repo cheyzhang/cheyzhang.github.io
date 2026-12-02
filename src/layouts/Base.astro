@@ -19,6 +19,9 @@ const { page, stat, title, description = SITE_DESCRIPTION, showLang = false } = 
 const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: hero, width: 1200, format: 'jpg' });
+// visitor stats: only when the deploy provides a STATS_CODE secret (see .github/workflows/deploy.yml)
+const statsCode = import.meta.env.STATS_CODE;
+const statsUrl = import.meta.env.PROD && statsCode ? `https://${statsCode}.goatcounter.com/count` : null;
 ---
 
 <!doctype html>
@@ -52,7 +55,7 @@ const og = await getImage({ src: hero, width: 1200, format: 'jpg' });
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Serif:wght@400;600;700&family=Noto+Serif+KR:wght@700;900&family=Noto+Serif+SC:wght@700;900&family=Noto+Serif+TC:wght@400;700;900&display=swap"
     />
-    {import.meta.env.PROD && <script is:inline data-goatcounter="https://czdashboard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>}
+    {statsUrl && <script is:inline data-goatcounter={statsUrl} async src="//gc.zgo.at/count.js"></script>}
   </head>
   <body>
     <div class="wrap">

@@ -20,4 +20,4 @@ npm run build    # outputs to dist/
 | Links, contact form key | `src/consts.ts` |
 | Styles | `src/styles/global.css` |
 
-Visitor stats: GoatCounter (`czdashboard`), production only. Contact form: Web3Forms.
+Visitor stats are added at deploy time from the `STATS_CODE` repository secret. Contact form: Web3Forms.
