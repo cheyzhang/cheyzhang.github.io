@@ -14,6 +14,7 @@ const Name = home ? 'h1' : 'p';
     <Name class="name"><a href="/">cheyenne zhang</a></Name>
     <p class="stat"><span id="stat">{stat}</span><span class="streak" id="streak" hidden></span></p>
   </div>
+  <div class="tools">
   {
     showLang && (
       <div class="lang" role="group" aria-label="language">
@@ -26,4 +27,6 @@ const Name = home ? 'h1' : 'p';
       </div>
     )
   }
+    <button type="button" class="theme" id="theme" aria-label="toggle dark mode"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+  </div>
 </header>

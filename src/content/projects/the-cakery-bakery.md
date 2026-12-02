@@ -7,6 +7,6 @@ image: ../../assets/thecakerybakerygif.gif
 imageAlt: gameplay of cakes moving along a conveyor belt
 link: https://github.com/cheyzhang/thecakerybakery
 linkLabel: github
-tags: [games]
+tags: [tech]
 ---
 a race-the-clock cake-making game on a conveyor belt. built with alicia liu for cos426: computer graphics.

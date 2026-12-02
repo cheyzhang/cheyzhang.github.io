@@ -36,7 +36,16 @@ const og = await getImage({ src: hero, width: 1200, format: 'jpg' });
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:image" content={new URL(og.src, Astro.site)} />
-    <meta name="theme-color" content="#f7f5f0" />
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1a1f" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem('cz-theme'); } catch {}
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -60,6 +69,11 @@ const og = await getImage({ src: hero, width: 1200, format: 'jpg' });
       import { initModeSwitch } from '../scripts/mode';
       import { showStreak } from '../scripts/streak';
       initDialogs();
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('cz-theme', next); } catch {}
+      });
       initModeSwitch();
       showStreak();
     </script>

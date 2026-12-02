@@ -7,6 +7,6 @@ image: ../../assets/nlmatics.gif
 imageAlt: interactive d3 visualization of extracted keyphrases
 link: https://blogs.nlmatics.com/keyphrase-extraction/visualization/text/nlp/python/javascript/keppler-mapper/d3/2020/08/07/How-to-Extract-Keyphrases-and-Visualize-Text.html
 linkLabel: read the post
-tags: [data viz]
+tags: [tech]
 ---
 pulling the most meaningful keyphrases out of long documents and visualizing them with d3, written at nlmatics.

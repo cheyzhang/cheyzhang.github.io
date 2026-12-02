@@ -7,6 +7,6 @@ image: ../../assets/shiftscheduler.png
 imageAlt: shiftscheduler welcome screen
 link: https://github.com/aliekingurgen/shiftscheduler
 linkLabel: github
-tags: [tools]
+tags: [tech]
 ---
 a friendlier way to schedule shifts at a princeton dining hall. built for cos333: advanced programming techniques.

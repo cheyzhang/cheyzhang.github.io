@@ -5,6 +5,7 @@ date: 2026-12-01
 color: sky
 link: https://github.com/cheyzhang/cheyzhang.github.io
 linkLabel: github
-tags: [tools]
+tags: [tech]
+tileText: you are here
 ---
 flashcards in five scripts, a translation game, and too many popups. built with astro.

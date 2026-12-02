@@ -5,12 +5,37 @@
   --clay: #e8d8ca;  --clay-ink: #8a5f3f;
   --mauve: #e3d4dc; --mauve-ink: #85566c;
   --good: #5a7354; --bad: #a5513f;
+  --pill: rgba(255,255,255,.6); --frame: #fff; --wrong: #f1dcd5;
+  color-scheme: light;
 
   /* lab notebook */
   --f-body: 'IBM Plex Sans', system-ui, sans-serif;
   --f-lat: 'IBM Plex Serif', Georgia, serif;
   --f-meta: 'IBM Plex Mono', ui-monospace, monospace;
   --lat-w: 600;
+}
+
+html[data-theme='dark'] {
+  --sky: #2b3946;   --sky-ink: #a9c3d8;
+  --sage: #2d3a2c;  --sage-ink: #b0c8a6;
+  --clay: #45362b;  --clay-ink: #e0bd9b;
+  --mauve: #41303a; --mauve-ink: #e2b4c9;
+  --bg: #1b1a1f; --card: #25242a; --fg: #ecebf0; --muted: #a3a1aa; --line: #37353d;
+  --good: #a3c69a; --bad: #e59b87;
+  --pill: rgba(255,255,255,.08); --frame: #ece8df; --wrong: #4a2f29;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) {
+  --sky: #2b3946;   --sky-ink: #a9c3d8;
+  --sage: #2d3a2c;  --sage-ink: #b0c8a6;
+  --clay: #45362b;  --clay-ink: #e0bd9b;
+  --mauve: #41303a; --mauve-ink: #e2b4c9;
+  --bg: #1b1a1f; --card: #25242a; --fg: #ecebf0; --muted: #a3a1aa; --line: #37353d;
+  --good: #a3c69a; --bad: #e59b87;
+  --pill: rgba(255,255,255,.08); --frame: #ece8df; --wrong: #4a2f29;
+  color-scheme: dark;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -36,6 +61,12 @@ main { flex: 1; }
 
 /* ---------- header ---------- */
 .top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.tools { display: flex; align-items: center; gap: 8px; }
+.theme { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); cursor: pointer; display: grid; place-items: center; font-size: 15px; color: var(--muted); }
+.theme:hover { color: var(--fg); border-color: var(--fg); }
+.theme .sun { display: none; }
+html[data-theme='dark'] .theme .sun { display: inline; }
+html[data-theme='dark'] .theme .moon { display: none; }
 .avatar { width: 66px; height: 88px; border-radius: 12px; object-fit: cover; object-position: 50% 72%; box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--line); transform: rotate(-2deg); display: block; }
 .who { margin-right: auto; }
 .name { margin: 0; font-family: var(--f-lat); font-size: 27px; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; }
@@ -89,7 +120,7 @@ main { flex: 1; }
 .back .co:hover { text-decoration-color: currentColor; color: var(--ink); }
 
 .snaps { display: flex; gap: 10px; margin: auto 0; padding: 6px 2px 4px; }
-.snap { flex: 1; background: #fff; padding: 6px 6px 16px; box-shadow: 0 6px 14px -6px rgba(0,0,0,.3); transform: rotate(var(--r)); transition: transform .2s; margin: 0; min-width: 0; }
+.snap { flex: 1; background: var(--frame); padding: 6px 6px 16px; box-shadow: 0 6px 14px -6px rgba(0,0,0,.3); transform: rotate(var(--r)); transition: transform .2s; margin: 0; min-width: 0; }
 .snap:hover { transform: rotate(0) scale(1.04); position: relative; z-index: 2; }
 .snap img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; }
 
@@ -101,7 +132,7 @@ main { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .stop { animation: none; } .card-inner { transition: none; } }
 
 .loves { display: flex; flex-wrap: wrap; gap: 5px; }
-.love { font-size: 12.5px; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.6); border: 0; cursor: pointer; text-align: left; transition: background .15s, box-shadow .15s; }
+.love { font-size: 12.5px; padding: 3px 9px; border-radius: 99px; background: var(--pill); border: 0; cursor: pointer; text-align: left; transition: background .15s, box-shadow .15s; }
 .love:hover, .love:focus-visible { background: var(--card); box-shadow: 0 0 0 1px var(--ink); }
 
 /* ---------- dialogs ---------- */
@@ -234,7 +265,7 @@ dialog[open] { animation: pop .18s ease-out; }
 .opt small { color: var(--muted); font-size: 12px; font-family: var(--f-meta); }
 .opt small.zy { font-family: 'Noto Serif TC', serif; }
 .opt.right { background: var(--sage); border-color: var(--good); }
-.opt.wrong { background: #f1dcd5; border-color: var(--bad); animation: shake .3s; }
+.opt.wrong { background: var(--wrong); border-color: var(--bad); animation: shake .3s; }
 .opt:disabled { cursor: default; }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .fb { min-height: 24px; margin: 14px 0 0; text-align: center; font-weight: 700; }
@@ -261,3 +292,21 @@ dialog[open] { animation: pop .18s ease-out; }
   .card { height: 360px; }
   .levels li { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ---------- gallery ---------- */
+.back-link { font-size: 14px; color: var(--muted); text-decoration: none; }
+.back-link:hover { color: var(--fg); }
+.carousel { margin-top: 4px; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 16px; background: var(--card); border: 1px solid var(--line); scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; aspect-ratio: 3/2; display: grid; place-items: center; background: var(--card); }
+.slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ph-slide { width: calc(100% - 32px); height: calc(100% - 32px); border-radius: 12px; display: grid; place-content: center; text-align: center; gap: 8px; color: var(--muted); font-family: var(--f-meta); font-size: 13px;
+  background: repeating-linear-gradient(45deg, var(--bg) 0 8px, var(--card) 8px 16px); }
+.ph-slide .zh-s { font-size: 72px; font-weight: 900; color: var(--sage-ink); font-family: 'Noto Serif SC', serif; }
+.ctrls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; }
+.arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 18px; }
+.arrow:hover { border-color: var(--fg); }
+.cdots { display: flex; gap: 6px; }
+.cdots button { width: 8px; height: 8px; border-radius: 99px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: width .2s, background .2s; }
+.cdots button[aria-current='true'] { width: 22px; background: var(--fg); }

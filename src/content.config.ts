@@ -10,11 +10,13 @@ const projects = defineCollection({
       when: z.string(),
       date: z.coerce.date(), // used for sorting, newest first
       color: z.enum(['sky', 'sage', 'clay', 'mauve']).default('sky'),
-      image: image().optional(), // leave out to show the 作 tile
+      image: image().optional(), // leave out to show a glyph tile
       imageAlt: z.string().default(''),
       link: z.string().optional(),
       linkLabel: z.string().default('view'),
-      tags: z.array(z.enum(['research', 'games', 'data viz', 'tools'])).default([]),
+      tags: z.array(z.enum(['tech', 'visual'])).default([]),
+      glyph: z.string().default('作'), // shown on the tile when there's no image
+      tileText: z.string().default(''),
     }),
 });
 
