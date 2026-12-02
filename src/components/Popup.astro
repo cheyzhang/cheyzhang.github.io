@@ -1,0 +1,67 @@
+---
+// One "why" popup, rendered into a <template> and shown by scripts/dialogs.ts.
+import { Image } from 'astro:assets';
+import type { Popup } from '../data/why';
+import { UPDATED } from '../data/why';
+
+interface Props { id: number; title: string; popup: Popup }
+const { id, title, popup: p } = Astro.props;
+const stars = (n: number) => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
+---
+
+<template id={`popup-${id}`}>
+  <button class="x" data-close aria-label="close">×</button>
+  {p.kind !== 'note' && <p class="kicker">{p.kicker}</p>}
+  <h2>{title}</h2>
+  {p.kind === 'note' && <p class:list={['note', { soft: p.soft }]} set:html={p.note} />}
+  {
+    p.kind === 'list' && (
+      <ul>
+        {p.items.map((it) => (
+          <li>
+            <div class="row">
+              <span class:list={['t', { plain: !it.sub }]}>{it.t}</span>
+              {it.label && <span class:list={['label', it.labelClass]}>{it.label}</span>}
+            </div>
+            {it.sub && <div class="sub">{it.sub}</div>}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    p.kind === 'films' && (
+      <ul>
+        {p.items.map((f) => (
+          <li class="media">
+            <Image class="cover" src={f.img} alt={`poster for ${f.t}`} width={108} />
+            <div>
+              <div class="t">{f.t}</div>
+              <div class="stars" aria-label={`${f.stars} out of 5 stars`}>{stars(f.stars)}</div>
+              <div class="sub">{f.take}</div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    p.kind === 'books' && (
+      <ul>
+        {p.items.map((b) => (
+          <li class="media">
+            <Image class="cover" src={b.img} alt={`cover of ${b.t}`} width={108} />
+            <div style="flex:1">
+              <div class="t">{b.t}</div>
+              <div class="sub">{b.by}</div>
+              <div class="label" style="margin-top:6px">{b.how} · {b.pct}%</div>
+              <div class="bar" role="progressbar" aria-valuenow={b.pct} aria-valuemin="0" aria-valuemax="100" aria-label={`${b.t} progress`}><i style={`width:${b.pct}%`} /></div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {p.kind === 'list' && p.practice && <a class="go" href="/play">practice with me in 玩 play →</a>}
+  {p.kind !== 'note' && <p class="updated">updated {UPDATED}</p>}
+</template>

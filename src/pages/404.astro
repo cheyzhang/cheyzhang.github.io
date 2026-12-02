@@ -2,10 +2,9 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="not found">
-  <div class="text-center py-20">
-    <p class="text-6xl mb-4" aria-hidden="true">🐢</p>
-    <h1 class="text-3xl font-black tracking-tight">page not found</h1>
-    <p class="text-muted mt-2">this page wandered off. <a href="/" class="link">head home</a>?</p>
+<Base page="none" title="not found" stat="page not found">
+  <div class="lost">
+    <div class="big" aria-hidden="true">迷路</div>
+    <p>this page wandered off. <a href="/">head home</a>?</p>
   </div>
 </Base>

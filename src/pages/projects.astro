@@ -1,15 +1,62 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { getProjects } from '../lib';
 
-const projects = await getProjects();
+const projects = (await getCollection('projects')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const rendered = await Promise.all(projects.map(async (p) => ({ ...p, Content: (await render(p)).Content })));
+const FILTERS = ['all', 'research', 'games', 'data viz', 'tools'];
 ---
 
-<Base title="projects" description="things i've built and researched.">
-  <h1 class="text-3xl font-black tracking-tight mb-2">projects <span aria-hidden="true">🛠️</span></h1>
-  <p class="text-muted mb-10">research, games, and tools i've built along the way.</p>
-  <div class="grid sm:grid-cols-2 gap-5">
-    {projects.map((p) => <ProjectCard project={p} />)}
+<Base page="projects" title="projects" stat={`${projects.length} projects`} description="research, games, and tools cheyenne has built.">
+  <div class="phead">
+    <h2>projects<small>作品</small></h2>
+    <div class="filters" role="group" aria-label="filter projects">
+      {FILTERS.map((f) => <button type="button" data-pf={f} aria-pressed={f === 'all' ? 'true' : 'false'}>{f}</button>)}
+    </div>
   </div>
+  <div class="pgrid">
+    {
+      rendered.map((p, i) => {
+        const { title, when, color, image, imageAlt, link, linkLabel, tags } = p.data;
+        return (
+          <article class="proj" data-tags={tags.join('|')} style={`--c:var(--${color});--ink:var(--${color}-ink)`}>
+            <div class="img">
+              {image ? (
+                <Image src={image} alt={imageAlt} widths={[480, 960]} sizes="(min-width: 720px) 460px, 100vw" />
+              ) : (
+                <div class="self"><span class="zh-s">作</span><span>you are here</span></div>
+              )}
+            </div>
+            <div class="pbody">
+              <div class="meta"><span>№ {String(i + 1).padStart(2, '0')}</span><span>{when}</span></div>
+              <h3>{title}</h3>
+              <div class="desc"><p.Content /></div>
+              <div class="pfoot">
+                {tags.map((t) => <span class="tag">{t}</span>)}
+                {link ? (
+                  <a class="open" href={link} target="_blank" rel="noopener noreferrer">{linkLabel} →</a>
+                ) : (
+                  <span class="open muted">ask me about it</span>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-pf]');
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const f = b.dataset.pf!;
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        document.querySelectorAll<HTMLElement>('.proj').forEach((p) => {
+          p.hidden = f !== 'all' && !p.dataset.tags!.split('|').includes(f);
+        });
+      }),
+    );
+  </script>
 </Base>

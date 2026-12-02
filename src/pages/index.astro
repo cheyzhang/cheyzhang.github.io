@@ -1,95 +1,124 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import PostList from '../components/PostList.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { TOPICS, LINKS } from '../consts';
-import { NOW, NOW_UPDATED } from '../data/now';
-import { getPosts, getProjects, formatDate } from '../lib';
-import me from '../assets/me.jpeg';
+import Popup from '../components/Popup.astro';
+import { CARDS, MIX, LANG_LABEL, view, size } from '../data/words';
+import { WHY } from '../data/why';
+import { LINKS } from '../consts';
+import palace from '../assets/photos/who-seoul-palace.jpg';
+import hiking from '../assets/photos/who-hiking.jpg';
+import rooftop from '../assets/photos/who-nyc-rooftop.jpg';
 
-const posts = (await getPosts()).slice(0, 3);
-const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 2);
+const PHOTOS = [
+  { src: palace, alt: 'cheyenne taking a photo at a palace in seoul', r: '-3deg' },
+  { src: hiking, alt: 'cheyenne hiking a mountain trail', r: '2deg' },
+  { src: rooftop, alt: 'cheyenne and friends watching a sunset over new york', r: '-1.5deg' },
+];
+const CO = [
+  { name: 'vox media', href: 'https://www.voxmedia.com' },
+  { name: 'youtube', href: 'https://www.youtube.com' },
+  { name: 'google', href: 'https://about.google' },
+  { name: 'mckinsey', href: 'https://www.mckinsey.com' },
+  { name: 'princeton', href: 'https://www.princeton.edu' },
+];
+const co = Object.fromEntries(CO.map((c) => [c.name, c.href]));
+const STOPS = [
+  { pre: 'roots in', place: 'china', s: '中国', t: '中國' },
+  { pre: 'born in', place: 'seattle', s: '西雅图', t: '西雅圖' },
+  { pre: 'educated in', place: 'new jersey', s: '新泽西', t: '紐澤西' },
+  { pre: 'worked in', place: 'new york', s: '纽约', t: '紐約' },
+  { pre: 'exploring in', place: 'taipei', s: '台北', t: '臺北' },
+];
+const X = ['2%', '26%', '8%', '32%', '14%'];
+const DUR = ['5.5s', '6.5s', '6s', '7s', '5s'];
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
-<Base>
-  <!-- intro -->
-  <section class="flex flex-col sm:flex-row items-center sm:items-start gap-8 sm:gap-10">
-    <Image
-      src={me}
-      alt="cheyenne smiling outside at princeton"
-      width={176}
-      height={176}
-      loading="eager"
-      class="size-36 sm:size-44 shrink-0 rounded-full object-cover ring-8 ring-blue shadow-lg"
-    />
-    <div class="text-center sm:text-left">
-      <h1 class="text-3xl sm:text-4xl font-black tracking-tight mb-4">hi, i'm cheyenne <span aria-hidden="true">👋</span></h1>
-      <p class="text-lg leading-relaxed">
-        <!-- TODO: update with what you're doing now -->
-        <span class="hl [--hl:var(--blue)]">management consultant</span> in nyc 🏙️,
-        former <span class="hl [--hl:var(--yellow)]">cs major</span> at princeton 🐯,
-        born-and-raised <span class="hl [--hl:var(--green)]">seattleite</span> ⛰️.
-      </p>
-      <p class="mt-3 leading-relaxed text-muted">
-        welcome to my little corner of the internet, where i write about career, tech, travel, food, film, and whatever
-        other random thoughts cross my mind :)
-      </p>
-      <p class="mt-3 leading-relaxed text-muted">
-        i write in many forms but am shy about it 🙂 ask me for my
-        <span class="hl [--hl:var(--peach)] text-fg">substack</span>,
-        <span class="hl [--hl:var(--pink)] text-fg">letterboxd</span>,
-        <span class="hl [--hl:var(--green)] text-fg">beli</span>, or
-        <span class="hl [--hl:var(--lavender)] text-fg">goodreads</span>!
-      </p>
-      <div class="mt-5 flex flex-wrap justify-center sm:justify-start gap-2 text-sm">
-        <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full border border-line hover:bg-card transition-colors">linkedin</a>
-        <a href={LINKS.github} target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full border border-line hover:bg-card transition-colors">github</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- topics -->
-  <SectionHeading emoji="🧭">explore by interest</SectionHeading>
-  <ul class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<Base page="me" stat="4 cards · 0 reviewed" showLang>
+  <p class="hint" id="hint">tap a card to flip it ↓</p>
+  <div class="cards">
     {
-      TOPICS.map((t) => (
-        <li>
-          <a
-            href={`/topics/${t.slug}`}
-            class="block h-full rounded-2xl p-4 transition-transform hover:-translate-y-0.5"
-            style={`background: var(--${t.color})`}
-          >
-            <span class="text-2xl" aria-hidden="true">{t.emoji}</span>
-            <span class="block font-bold mt-2" style={`color: var(--${t.color}-ink)`}>{t.label}</span>
-          </a>
-        </li>
-      ))
+      CARDS.map((w, i) => {
+        const lang = MIX[i];
+        const v = view(w, lang);
+        return (
+          <div class="card" role="button" tabindex="0" aria-pressed="false" data-i={i} style={`--c:var(--${w.c});--ink:var(--${w.c}-ink)`} aria-label={`${w.en} card, showing ${v.word}`}>
+            <div class="card-inner">
+              <div class="face front">
+                <span class="corner">{i + 1} / 4</span>
+                <span class="chip">{LANG_LABEL[lang]}</span>
+                <div>
+                  <div class={`word ${v.cls}`} style={`--size:${size(v)}`}>{v.word}</div>
+                  <div class={`pron ${v.pcls}`}>{v.pron}</div>
+                </div>
+              </div>
+              <div class="face back">
+                <span class="chip">{LANG_LABEL[lang]}</span>
+                <div class="entry">
+                  <span class={`w ${v.cls}`}>{v.word}</span>
+                  <span class={`p ${v.pcls}`}>{v.pron}</span>
+                  <span class="pos">{w.pos}</span>
+                  <span class="gloss" hidden={lang === 'en'}>{w.en}</span>
+                </div>
+
+                {w.en === 'who' && (
+                  <div class="body">
+                    <p class="lead">hi! i’m <b>cheyenne</b>!</p>
+                    <div class="snaps">
+                      {PHOTOS.map((p) => (
+                        <figure class="snap" style={`--r:${p.r}`}>
+                          <Image src={p.src} alt={p.alt} widths={[200, 400]} sizes="(min-width: 720px) 130px, 30vw" />
+                        </figure>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {w.en === 'what' && (
+                  <div class="body">
+                    <p class="lead"><b>strategy & product</b> in consumer tech, media, ai</p>
+                    <p>
+                      previously grew podcast businesses at <a class="co" href={co['vox media']} {...ext}>vox media</a>,
+                      launched creator monetization features at <a class="co" href={co.youtube} {...ext}>youtube</a>/<a class="co" href={co.google} {...ext}>google</a>,
+                      built powerpoints at <a class="co" href={co.mckinsey} {...ext}>mckinsey</a>,
+                      and code-monkeyed at <a class="co" href={co.princeton} {...ext}>princeton</a>
+                    </p>
+                    <p>learn more on my <a class="link" href={LINKS.linkedin} {...ext}>linkedin</a>!</p>
+                  </div>
+                )}
+
+                {w.en === 'where' && (
+                  <div class="route">
+                    {STOPS.map((s, k) => (
+                      <div class="stop" style={`--x:${X[k]};--d:${DUR[k]};--delay:-${k * 1.3}s`}>
+                        {s.pre} <b>{s.place}</b><small class="zh-s" data-zh-s={s.s} data-zh-t={s.t}>{s.s}</small>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {w.en === 'why' && (
+                  <div class="body">
+                    <p class="lead">so i can do what i love…</p>
+                    <div class="loves">
+                      {WHY.map((it, k) => (
+                        <button type="button" class="love" data-popup={k}>{it.pill}</button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })
     }
-  </ul>
-
-  <!-- now -->
-  <SectionHeading emoji="💫" href="/now" linkLabel="more →">currently</SectionHeading>
-  <ul class="space-y-2.5">
-    {
-      NOW.slice(0, 4).map((item) => (
-        <li class="flex gap-3">
-          <span class="text-sm font-bold text-lavender-ink w-20 shrink-0 pt-0.5">{item.label}</span>
-          <span class="now-html leading-relaxed" set:html={item.html} />
-        </li>
-      ))
-    }
-  </ul>
-  <p class="text-xs text-muted mt-4 italic">last updated {formatDate(NOW_UPDATED)}</p>
-
-  <!-- writing -->
-  <SectionHeading emoji="✍️" href="/writing">recent writing</SectionHeading>
-  {posts.length > 0 ? <PostList posts={posts} /> : <p class="text-muted italic">first posts coming soon…</p>}
-
-  <!-- projects -->
-  <SectionHeading emoji="🛠️" href="/projects">selected projects</SectionHeading>
-  <div class="grid sm:grid-cols-2 gap-5">
-    {featured.map((p) => <ProjectCard project={p} compact />)}
   </div>
+
+  {WHY.map((it, k) => <Popup id={k} title={it.pill} popup={it.popup} />)}
+
+  <script>
+    import { initCards } from '../scripts/cards';
+    initCards();
+  </script>
 </Base>

@@ -2,10 +2,11 @@
 title: shiftscheduler
 when: spring 2020
 date: 2020-05-01
+color: clay
 image: ../../assets/shiftscheduler.png
-imageAlt: shiftscheduler dashboard screenshot
+imageAlt: shiftscheduler welcome screen
 link: https://github.com/aliekingurgen/shiftscheduler
-linkLabel: view on github
-tags: [tech]
+linkLabel: github
+tags: [tools]
 ---
-A simpler, more intuitive way to schedule shifts at Princeton's Wu-Wilcox Dining Hall. Built for COS333: Advanced Programming Techniques.
+a friendlier way to schedule shifts at a princeton dining hall. built for cos333: advanced programming techniques.

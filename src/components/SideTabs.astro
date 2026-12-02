@@ -1,0 +1,15 @@
+---
+interface Props { page: 'me' | 'projects' | 'play' | 'none' }
+const { page } = Astro.props;
+const TABS = [
+  { id: 'me', g: '我', label: 'me', href: '/', kind: 'main' },
+  { id: 'projects', g: '作', label: 'projects', href: '/projects', kind: 'main' },
+  { id: 'play', g: '玩', label: 'play', href: '/play', kind: 'bottom' },
+] as const;
+---
+
+<nav class="thumb" aria-label="pages">
+  {TABS.map((t) => (
+    <a href={t.href} class={t.kind} aria-current={t.id === page ? 'page' : undefined}><span class="g" aria-hidden="true">{t.g}</span>{t.label}</a>
+  ))}
+</nav>

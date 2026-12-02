@@ -1,0 +1,74 @@
+// The "why" card: each pill opens a popup. Edit freely.
+import type { ImageMetadata } from 'astro';
+import laBolaNegra from '../assets/covers/la-bola-negra.jpg';
+import paperTiger from '../assets/covers/paper-tiger.jpg';
+import campMiasma from '../assets/covers/camp-miasma.jpg';
+import americanHagwon from '../assets/covers/american-hagwon.jpg';
+import soundsOfTheRiver from '../assets/covers/sounds-of-the-river.jpg';
+import chipWar from '../assets/covers/chip-war.jpg';
+
+export type Popup =
+  | { kind: 'note'; note: string; soft?: boolean }
+  | { kind: 'list'; kicker: string; items: { t: string; label?: string; labelClass?: string; sub?: string }[]; practice?: boolean }
+  | { kind: 'films'; kicker: string; items: { t: string; stars: number; img: ImageMetadata; take: string }[] }
+  | { kind: 'books'; kicker: string; items: { t: string; by: string; how: string; pct: number; img: ImageMetadata }[] };
+
+/** set this whenever you update the popups */
+export const UPDATED = 'dec 2026';
+
+const soon: Popup = { kind: 'note', note: 'more to come…', soft: true };
+
+export const WHY: { pill: string; popup: Popup }[] = [
+  { pill: 'spend time with loved ones', popup: soon },
+  {
+    pill: 'watch arthouse films',
+    popup: {
+      kind: 'films', kicker: '最近看的 · recently watched', items: [
+        { t: 'la bola negra', stars: 5, img: laBolaNegra, take: 'beautiful and moving interwoven stories across decades of recent spanish history' },
+        { t: 'paper tiger', stars: 2.5, img: paperTiger, take: 'adam, miles, and scarlett doing their best to save a poorly paced film' },
+        { t: 'teenage sex and death at camp miasma', stars: 3.5, img: campMiasma, take: 'a twist on a classic slasher, well-made but a bit too gory for me' },
+      ],
+    },
+  },
+  {
+    pill: 'plan travel',
+    popup: { kind: 'list', kicker: '下一站 · up next', items: [
+      { t: 'china', label: '中国', labelClass: 'zh-s' },
+      { t: 'philippines', label: '菲律宾', labelClass: 'zh-s' },
+      { t: 'korea', label: '韩国', labelClass: 'zh-s' },
+    ] },
+  },
+  {
+    pill: 'learn (natural) languages',
+    popup: { kind: 'list', kicker: '在学 · currently learning', practice: true, items: [
+      { t: 'taiwanese mandarin', sub: 'practicing with locals in taipei' },
+      { t: 'korean', sub: 'listening to krnb' },
+      { t: 'spanish', sub: "i'm slacking! remind me to practice!" },
+    ] },
+  },
+  { pill: 'ponder and then write about the meaning of life', popup: { kind: 'note', note: "i'm shy, but ask me about my secret substack!" } },
+  { pill: 'eat food with good texture', popup: soon },
+  { pill: 'log everything i do', popup: { kind: 'note', note: 'ask me about my letterboxd, beli, goodreads…' } },
+  {
+    pill: 'read books (or listen to their audio counterparts)',
+    popup: {
+      kind: 'books', kicker: '在读 · in progress', items: [
+        { t: 'american hagwon', by: 'min jin lee', how: '🎧 listening', pct: 73, img: americanHagwon },
+        { t: 'sounds of the river', by: 'da chen', how: '📖 reading', pct: 31, img: soundsOfTheRiver },
+        { t: 'chip war', by: 'chris miller', how: '📖 reading', pct: 5, img: chipWar },
+      ],
+    },
+  },
+  {
+    pill: 'build random apps',
+    popup: { kind: 'list', kicker: '在做 · building now', items: [{ t: 'this website!', label: 'cheyzhang.github.io' }] },
+  },
+  { pill: 'document life', popup: soon },
+  { pill: 'tell stories', popup: { kind: 'note', note: "developing a documentary on taiwan's military family villages (<span class=\"zh-t\">眷村</span>)" } },
+  {
+    pill: 'be active',
+    popup: { kind: 'list', kicker: '现在 · current rotation', items: [
+      { t: 'mat pilates' }, { t: 'hip hop dance classes' }, { t: 'occasional hikes' }, { t: 'pickleball or tennis sessions' },
+    ] },
+  },
+];

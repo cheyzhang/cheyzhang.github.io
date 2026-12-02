@@ -1,17 +1,24 @@
 ---
-import { Font } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
+import SideTabs from '../components/SideTabs.astro';
 import Footer from '../components/Footer.astro';
+import Dialogs from '../components/Dialogs.astro';
+import hero from '../assets/photos/hero-field.jpg';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import '../styles/global.css';
 
 interface Props {
+  page: 'me' | 'projects' | 'play' | 'none';
+  stat: string;
   title?: string;
   description?: string;
+  showLang?: boolean;
 }
-const { title, description = SITE_DESCRIPTION } = Astro.props;
+const { page, stat, title, description = SITE_DESCRIPTION, showLang = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: hero, width: 1200, format: 'jpg' });
 ---
 
 <!doctype html>
@@ -28,23 +35,33 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <Font cssVariable="--font-redhat" preload />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta name="theme-color" content="#f7f5f0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Serif:wght@400;600;700&family=Noto+Serif+KR:wght@700;900&family=Noto+Serif+SC:wght@700;900&family=Noto+Serif+TC:wght@400;700;900&display=swap"
+    />
     {import.meta.env.PROD && <script is:inline data-goatcounter="https://czdashboard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>}
-    <script is:inline>
-      (() => {
-        let t = null;
-        try { t = localStorage.getItem('theme'); } catch {}
-        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = t;
-      })();
-    </script>
   </head>
-  <body class="min-h-dvh flex flex-col">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:bg-card focus:px-3 focus:py-2 focus:rounded-md">skip to content</a>
-    <Header />
-    <main id="main" class="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-6 pb-16">
-      <slot />
-    </main>
-    <Footer />
+  <body>
+    <div class="wrap">
+      <div class="site">
+        <Header stat={stat} showLang={showLang} home={page === 'me'} />
+        <main id="main"><slot /></main>
+        <Footer />
+      </div>
+      <SideTabs page={page} />
+    </div>
+    <Dialogs />
+    <script>
+      import { initDialogs } from '../scripts/dialogs';
+      import { initModeSwitch } from '../scripts/mode';
+      import { showStreak } from '../scripts/streak';
+      initDialogs();
+      initModeSwitch();
+      showStreak();
+    </script>
   </body>
 </html>

@@ -1,0 +1,22 @@
+---
+import { WEB3FORMS_KEY } from '../consts';
+---
+
+<dialog id="contact" aria-labelledby="contact-title">
+  <div class="dlg">
+    <button class="x" data-close aria-label="close">×</button>
+    <h2 id="contact-title"><span class="zh-s">留言</span>drop me a line</h2>
+    <form id="contact-form">
+      <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+      <input type="hidden" name="subject" value="new message from cheyzhang.github.io" />
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+      <label class="sr-only" for="msg">message</label>
+      <textarea id="msg" name="message" placeholder="say hi, recommend a film, ask for my substack…" required></textarea>
+      <label class="sr-only" for="email">your email</label>
+      <input id="email" name="email" type="email" placeholder="your email (if you'd like a reply!)" />
+      <button class="btn">enviar ✉️</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="lately"><div class="dlg lately"></div></dialog>

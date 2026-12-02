@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base page="play" title="play" stat="10 words · 3 levels" showLang description="a tiny translation game across english, chinese, korean, and spanish.">
+  <div class="game" id="game">
+    <section class="intro" aria-labelledby="play-title">
+      <div class="big" aria-hidden="true">玩</div>
+      <h2 id="play-title">translate with me</h2>
+      <p>a tiny game with words from my flashcards and my life, across english, 中文, 한국어, and español. ten words, three levels.</p>
+      <ol class="levels">
+        <li style="--c:var(--sky);--ink:var(--sky-ink)"><b>level 1</b><span>easy<small>english → spanish, chinese, korean</small></span></li>
+        <li style="--c:var(--sage);--ink:var(--sage-ink)"><b>level 2</b><span>mixing it up<small>any language → any language</small></span></li>
+        <li style="--c:var(--mauve);--ink:var(--mauve-ink)"><b>level 3</b><span>bonus vocab<small>four words from things i love</small></span></li>
+      </ol>
+      <p class="rules">pick the right translation out of four. each right answer is <b>+10 × your combo</b>, and a miss resets the combo. playing counts toward your <b>🔥 streak</b>. switch <b>简 / 繁</b> up top to play with traditional characters and 注音.</p>
+      <button class="btn" id="start">start →</button>
+      <p class="rules" id="alltime" style="margin:14px 0 0"></p>
+    </section>
+  </div>
+
+  <script>
+    import { initGame } from '../scripts/game';
+    initGame();
+  </script>
+</Base>
