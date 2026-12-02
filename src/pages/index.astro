@@ -44,7 +44,6 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 2
         <span class="hl [--hl:var(--lavender)] text-fg">goodreads</span>!
       </p>
       <div class="mt-5 flex flex-wrap justify-center sm:justify-start gap-2 text-sm">
-        <a href={LINKS.email} class="px-4 py-1.5 rounded-full bg-fg text-bg font-medium hover:opacity-85 transition-opacity">say hi ✉️</a>
         <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full border border-line hover:bg-card transition-colors">linkedin</a>
         <a href={LINKS.github} target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full border border-line hover:bg-card transition-colors">github</a>
       </div>

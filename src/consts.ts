@@ -37,7 +37,6 @@ export const TOPICS: {
 ];
 
 export const LINKS = {
-  email: 'mailto:cheyz1318@gmail.com',
   linkedin: 'https://www.linkedin.com/in/cheyenne-zhang/',
   github: 'https://github.com/cheyzhang',
 };
