@@ -29,6 +29,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <Font cssVariable="--font-redhat" preload />
+    {import.meta.env.PROD && <script is:inline data-goatcounter="https://czdashboard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>}
     <script is:inline>
       (() => {
         let t = null;

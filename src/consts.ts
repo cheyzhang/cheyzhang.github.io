@@ -43,3 +43,6 @@ export const LINKS = {
 
 /** Drop a PDF at public/resume.pdf and set this to '/resume.pdf' to show the download button. */
 export const RESUME_URL: string | null = null;
+
+/** Web3Forms access key for the contact form. Safe to be public: it only lets people send messages to you. */
+export const WEB3FORMS_KEY = 'e2c70b4a-82db-4591-897d-f9c2d5259bfc';
