@@ -29,7 +29,7 @@ const FILTERS = ['all', 'research', 'games', 'data viz', 'tools'];
               )}
             </div>
             <div class="pbody">
-              <div class="meta"><span>№ {String(i + 1).padStart(2, '0')}</span><span>{when}</span></div>
+              <div class="meta"><span>{String(i + 1).padStart(2, '0')} / {String(rendered.length).padStart(2, '0')}</span><span>{when}</span></div>
               <h3>{title}</h3>
               <div class="desc"><p.Content /></div>
               <div class="pfoot">

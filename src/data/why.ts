@@ -8,7 +8,7 @@ import soundsOfTheRiver from '../assets/covers/sounds-of-the-river.jpg';
 import chipWar from '../assets/covers/chip-war.jpg';
 
 export type Popup =
-  | { kind: 'note'; note: string; soft?: boolean }
+  | { kind: 'note'; kicker: string; note: string; soft?: boolean }
   | { kind: 'list'; kicker: string; items: { t: string; label?: string; labelClass?: string; sub?: string }[]; practice?: boolean }
   | { kind: 'films'; kicker: string; items: { t: string; stars: number; img: ImageMetadata; take: string }[] }
   | { kind: 'books'; kicker: string; items: { t: string; by: string; how: string; pct: number; img: ImageMetadata }[] };
@@ -16,7 +16,7 @@ export type Popup =
 /** set this whenever you update the popups */
 export const UPDATED = 'dec 2026';
 
-const soon: Popup = { kind: 'note', note: 'more to come…', soft: true };
+const soon: Popup = { kind: 'note', kicker: '敬请期待 · coming soon', note: 'more to come…', soft: true };
 
 export const WHY: { pill: string; popup: Popup }[] = [
   { pill: 'spend time with loved ones', popup: soon },
@@ -46,9 +46,9 @@ export const WHY: { pill: string; popup: Popup }[] = [
       { t: 'spanish', sub: "i'm slacking! remind me to practice!" },
     ] },
   },
-  { pill: 'ponder and then write about the meaning of life', popup: { kind: 'note', note: "i'm shy, but ask me about my secret substack!" } },
+  { pill: 'ponder and then write about the meaning of life', popup: { kind: 'note', kicker: '害羞 · a little shy', note: "i'm shy, but ask me about my secret substack!" } },
   { pill: 'eat food with good texture', popup: soon },
-  { pill: 'log everything i do', popup: { kind: 'note', note: 'ask me about my letterboxd, beli, goodreads…' } },
+  { pill: 'log everything i do', popup: { kind: 'note', kicker: '害羞 · a little shy', note: 'ask me about my letterboxd, beli, goodreads…' } },
   {
     pill: 'read books (or listen to their audio counterparts)',
     popup: {
@@ -61,14 +61,25 @@ export const WHY: { pill: string; popup: Popup }[] = [
   },
   {
     pill: 'build random apps',
-    popup: { kind: 'list', kicker: '在做 · building now', items: [{ t: 'this website!', label: 'cheyzhang.github.io' }] },
+    popup: { kind: 'list', kicker: '在做 · building', items: [
+      { t: 'this website!', sub: "you're on it" },
+      { t: 'loop & learn', sub: 'a dance video practice app' },
+      { t: 'unblocked', sub: "a tracker for the artist's way by julia cameron" },
+    ] },
   },
   { pill: 'document life', popup: soon },
-  { pill: 'tell stories', popup: { kind: 'note', note: "developing a documentary on taiwan's military family villages (<span class=\"zh-t\">眷村</span>)" } },
+  {
+    pill: 'tell stories through visual media',
+    popup: { kind: 'list', kicker: '故事 · stories', items: [
+      { t: "taiwan's military family villages", label: '眷村', labelClass: 'zh-t', sub: 'a documentary in development' },
+      { t: 'dinnertime', sub: "a short documentary on food and migration in two families' covid experiences" },
+    ] },
+  },
   {
     pill: 'be active',
     popup: { kind: 'list', kicker: '现在 · current rotation', items: [
-      { t: 'mat pilates' }, { t: 'hip hop dance classes' }, { t: 'occasional hikes' }, { t: 'pickleball or tennis sessions' },
+      { t: 'mat pilates' }, { t: 'hip hop dance classes' }, { t: 'hiking' }, { t: 'pickleball' }, { t: 'tennis' },
+      { t: 'the occasional youbike ride' },
     ] },
   },
 ];

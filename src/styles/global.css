@@ -135,7 +135,7 @@ dialog[open] { animation: pop .18s ease-out; }
 .lately .sub { color: var(--muted); font-size: 14px; margin-top: 3px; }
 .lately .media { display: flex; gap: 14px; align-items: flex-start; }
 .lately .cover { width: 54px; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 4px; box-shadow: 0 4px 10px -4px rgba(0,0,0,.35); flex-shrink: 0; }
-.lately .note { font-size: 16px; line-height: 1.5; margin: 0; }
+.lately .note { font-size: 16px; line-height: 1.5; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
 .lately .note.soft { color: var(--muted); font-style: italic; }
 .lately .updated { color: var(--muted); font-size: 12px; margin: 12px 0 0; font-style: italic; }
 .lately .go { display: inline-block; margin-top: 14px; font-weight: 700; font-size: 14px; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
@@ -156,7 +156,23 @@ dialog[open] { animation: pop .18s ease-out; }
 .thumb .g { font-size: 19px; font-weight: 900; writing-mode: horizontal-tb; font-family: 'Noto Serif SC', serif; }
 .thumb a.main { padding: 26px 12px; font-size: 14px; gap: 10px; }
 .thumb a.main .g { font-size: 24px; }
-.thumb a.bottom { margin-top: auto; }
+.thumb a.bottom { margin-top: auto; position: relative; }
+
+/* 玩 sparkles on hover */
+.thumb a.bottom::before, .thumb a.bottom::after, .thumb a.bottom .g::after {
+  content: '✦'; position: absolute; writing-mode: horizontal-tb; pointer-events: none; opacity: 0; line-height: 1;
+}
+.thumb a.bottom::before { top: -10px; left: -8px; font-size: 14px; color: var(--clay-ink); }
+.thumb a.bottom::after { bottom: 10px; left: -14px; font-size: 10px; color: var(--sky-ink); }
+.thumb a.bottom .g { position: relative; display: inline-block; }
+.thumb a.bottom .g::after { content: '✧'; top: -6px; right: -10px; font-size: 11px; color: var(--mauve-ink); }
+.thumb a.bottom:hover::before { animation: twinkle 1.3s ease-in-out infinite; }
+.thumb a.bottom:hover::after { animation: twinkle 1.3s ease-in-out .45s infinite; }
+.thumb a.bottom:hover .g::after { animation: twinkle 1.3s ease-in-out .85s infinite; }
+.thumb a.bottom:hover .g { animation: wiggle .45s ease-in-out; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+@keyframes wiggle { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .thumb a.bottom:hover::before, .thumb a.bottom:hover::after, .thumb a.bottom:hover .g::after { animation: none; opacity: 1; } .thumb a.bottom:hover .g { animation: none; } }
 
 /* ---------- projects ---------- */
 .phead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 26px 0 16px; }

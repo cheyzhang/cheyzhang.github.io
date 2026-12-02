@@ -11,7 +11,7 @@ const stars = (n: number) => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
 
 <template id={`popup-${id}`}>
   <button class="x" data-close aria-label="close">×</button>
-  {p.kind !== 'note' && <p class="kicker">{p.kicker}</p>}
+  <p class="kicker">{p.kicker}</p>
   <h2>{title}</h2>
   {p.kind === 'note' && <p class:list={['note', { soft: p.soft }]} set:html={p.note} />}
   {
@@ -63,5 +63,5 @@ const stars = (n: number) => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
     )
   }
   {p.kind === 'list' && p.practice && <a class="go" href="/play">practice with me in 玩 play →</a>}
-  {p.kind !== 'note' && <p class="updated">updated {UPDATED}</p>}
+  {!(p.kind === 'note' && p.soft) && <p class="updated">updated {UPDATED}</p>}
 </template>
