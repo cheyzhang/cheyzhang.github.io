@@ -1,6 +1,6 @@
 ---
 title: untitled
-when: in development
+when: '2026'
 date: 2026-11-01
 color: mauve
 glyph: 村

@@ -42,14 +42,6 @@ export const WHY: { pill: string; popup: Popup }[] = [
     },
   },
   {
-    pill: 'plan travel',
-    popup: { kind: 'list', kicker: '下一站 · up next', items: [
-      { t: 'china', label: '中国', labelClass: 'zh-s' },
-      { t: 'philippines', label: '菲律宾', labelClass: 'zh-s' },
-      { t: 'korea', label: '韩国', labelClass: 'zh-s' },
-    ] },
-  },
-  {
     pill: 'read books (or listen to their audio counterparts)',
     popup: {
       kind: 'books', kicker: '在读 · in progress', items: [
@@ -68,11 +60,27 @@ export const WHY: { pill: string; popup: Popup }[] = [
     ] },
   },
   {
+    pill: 'plan travel',
+    popup: { kind: 'list', kicker: '下一站 · up next', items: [
+      { t: 'china', label: '中国', labelClass: 'zh-s' },
+      { t: 'philippines', label: '菲律宾', labelClass: 'zh-s' },
+      { t: 'korea', label: '韩国', labelClass: 'zh-s' },
+    ] },
+  },
+  {
     pill: 'learn (natural) languages',
     popup: { kind: 'list', kicker: '在学 · currently learning', go: { href: '/play', label: 'practice with me in 玩 play →' }, items: [
       { t: 'taiwanese mandarin', sub: 'practicing with locals in taipei' },
       { t: 'korean', sub: 'listening to krnb' },
-      { t: 'spanish', sub: "i'm slacking! remind me to practice!" },
+      { t: 'asl', sub: 'secretly fingerspelling signs on the street' },
+    ] },
+  },
+  {
+    pill: 'spotifywrappedmaxx',
+    popup: { kind: 'list', kicker: '循环中 · on repeat', items: [
+      { t: 'underneath the tree', label: 'xmas szn!' },
+      { t: 'drop dead' },
+      { t: '愛你但說不出口' },
     ] },
   },
   { pill: 'ponder and then write about the meaning of life', popup: { kind: 'note', kicker: '害羞 · a little shy', note: "i'm shy, but ask me about my secret substack!" } },

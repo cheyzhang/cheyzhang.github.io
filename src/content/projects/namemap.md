@@ -1,6 +1,6 @@
 ---
 title: namemap
-when: spring 2021
+when: '2021'
 date: 2021-04-01
 color: mauve
 image: ../../assets/namemap.gif

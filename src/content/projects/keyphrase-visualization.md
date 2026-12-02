@@ -1,6 +1,6 @@
 ---
 title: visualizing text with keyphrase extraction
-when: summer 2020
+when: '2020'
 date: 2020-08-07
 color: sage
 image: ../../assets/nlmatics.gif

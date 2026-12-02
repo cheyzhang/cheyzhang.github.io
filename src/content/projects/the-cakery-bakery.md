@@ -1,6 +1,6 @@
 ---
 title: the cakery bakery
-when: spring 2021
+when: '2021'
 date: 2021-05-01
 color: clay
 image: ../../assets/thecakerybakerygif.gif

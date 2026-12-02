@@ -1,6 +1,6 @@
 ---
 title: shiftscheduler
-when: spring 2020
+when: '2020'
 date: 2020-05-01
 color: clay
 image: ../../assets/shiftscheduler.png

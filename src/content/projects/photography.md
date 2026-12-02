@@ -1,6 +1,6 @@
 ---
 title: photography
-when: ongoing
+when: '2026'
 date: 2026-11-15
 color: sage
 glyph: 照

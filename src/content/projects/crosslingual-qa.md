@@ -1,6 +1,6 @@
 ---
 title: cross-lingual question answering
-when: fall 2020
+when: '2020'
 date: 2020-12-01
 color: sky
 image: ../../assets/fall2020iw.png
