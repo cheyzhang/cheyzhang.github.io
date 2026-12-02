@@ -189,21 +189,9 @@ dialog[open] { animation: pop .18s ease-out; }
 .thumb a.main .g { font-size: 24px; }
 .thumb a.bottom { margin-top: auto; position: relative; }
 
-/* 玩 sparkles on hover */
-.thumb a.bottom::before, .thumb a.bottom::after, .thumb a.bottom .g::after {
-  content: '✦'; position: absolute; writing-mode: horizontal-tb; pointer-events: none; opacity: 0; line-height: 1;
-}
-.thumb a.bottom::before { top: -10px; left: -8px; font-size: 14px; color: var(--clay-ink); }
-.thumb a.bottom::after { bottom: 10px; left: -14px; font-size: 10px; color: var(--sky-ink); }
-.thumb a.bottom .g { position: relative; display: inline-block; }
-.thumb a.bottom .g::after { content: '✧'; top: -6px; right: -10px; font-size: 11px; color: var(--mauve-ink); }
-.thumb a.bottom:hover::before { animation: twinkle 1.3s ease-in-out infinite; }
-.thumb a.bottom:hover::after { animation: twinkle 1.3s ease-in-out .45s infinite; }
-.thumb a.bottom:hover .g::after { animation: twinkle 1.3s ease-in-out .85s infinite; }
-.thumb a.bottom:hover .g { animation: wiggle .45s ease-in-out; }
-@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
-@keyframes wiggle { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
-@media (prefers-reduced-motion: reduce) { .thumb a.bottom:hover::before, .thumb a.bottom:hover::after, .thumb a.bottom:hover .g::after { animation: none; opacity: 1; } .thumb a.bottom:hover .g { animation: none; } }
+/* 玩 hover: tone-mark confetti (ˉ ˊ ˇ ˋ ˙), spawned by SideTabs.astro */
+.tone { position: absolute; left: 50%; top: 22px; font-family: var(--f-meta); font-weight: 700; font-size: 18px; line-height: 1; pointer-events: none; writing-mode: horizontal-tb; opacity: 0; animation: burst .9s ease-out forwards; }
+@keyframes burst { 0% { opacity: 1; transform: translate(-50%, 0) scale(.5); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), var(--dy)) rotate(var(--r)) scale(1.1); } }
 
 /* ---------- projects ---------- */
 .phead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 26px 0 16px; }

@@ -13,3 +13,30 @@ const TABS = [
     <a href={t.href} class={t.kind} aria-current={t.id === page ? 'page' : undefined}><span class="g" aria-hidden="true">{t.g}</span>{t.label}</a>
   ))}
 </nav>
+
+<script>
+  // tone marks burst out of the 玩 tab on hover (wán is 2nd tone, so ˊ shows up most)
+  const TONES = ['ˉ', 'ˊ', 'ˇ', 'ˋ', '˙', 'ˊ', 'ˊ', 'ˇ'];
+  const COLORS = ['var(--sky-ink)', 'var(--clay-ink)', 'var(--mauve-ink)', 'var(--sage-ink)'];
+  const tab = document.querySelector<HTMLElement>('.thumb a.bottom');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let busy = false;
+  tab?.addEventListener('mouseenter', () => {
+    if (busy || still.matches) return;
+    busy = true;
+    setTimeout(() => (busy = false), 600);
+    TONES.forEach((t, i) => {
+      const el = document.createElement('span');
+      el.className = 'tone';
+      el.setAttribute('aria-hidden', 'true');
+      el.textContent = t;
+      const a = (i / TONES.length) * Math.PI * 2;
+      el.style.setProperty('--dx', `${Math.cos(a) * 46}px`);
+      el.style.setProperty('--dy', `${Math.sin(a) * 46}px`);
+      el.style.setProperty('--r', `${(Math.random() - 0.5) * 120}deg`);
+      el.style.color = COLORS[i % COLORS.length];
+      tab.appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    });
+  });
+</script>

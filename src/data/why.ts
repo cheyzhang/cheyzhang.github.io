@@ -60,8 +60,8 @@ export const WHY: { pill: string; popup: Popup }[] = [
   {
     pill: 'tell stories through visual media',
     popup: { kind: 'list', kicker: '故事 · stories', items: [
-      { t: "a documentary on taiwan's military family villages (眷村)", sub: 'in development' },
-      { t: 'dinnertime', sub: "a short documentary on food and migration in two families' covid experiences" },
+      { t: 'untitled', label: 'in development', sub: "a documentary on taiwan's military family villages (眷村)" },
+      { t: 'dinnertime', label: 'spring 2020', sub: "a short documentary on food and migration in two families' covid experiences" },
     ] },
   },
   {

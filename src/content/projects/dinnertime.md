@@ -1,7 +1,7 @@
 ---
 title: dinnertime
-when: short documentary
-date: 2021-06-01
+when: spring 2020
+date: 2020-04-01
 color: clay
 glyph: 饭
 tileText: short documentary
