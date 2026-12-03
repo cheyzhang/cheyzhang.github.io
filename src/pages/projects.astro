@@ -10,15 +10,19 @@ const FILTERS = ['all', 'tech', 'visual'];
 
 <Base page="projects" title="projects" stat={`${projects.length} projects`} description="tech and visual projects by cheyenne: research, apps, games, documentaries, and photography.">
   <div class="phead">
-    <h2>projects<small>作品</small></h2>
+    <div>
+      <h2>projects<small>作品</small></h2>
+      <p class="psub">i like building fun, useful tech & documenting life and telling stories through photos and videos!</p>
+    </div>
     <div class="filters" role="group" aria-label="filter projects">
-      {FILTERS.map((f) => <button type="button" data-pf={f} aria-pressed={f === 'all' ? 'true' : 'false'}>{f}</button>)}
+      {FILTERS.map((f) => <button type="button" data-pf={f} class={`pf-${f}`} aria-pressed={f === 'all' ? 'true' : 'false'}>{f}</button>)}
     </div>
   </div>
   <div class="pgrid">
     {
       rendered.map((p, i) => {
-        const { title, when, color, image, imageAlt, link, linkLabel, tags, glyph, tileText } = p.data;
+        const { title, when, image, imageAlt, link, linkLabel, tags, glyph, tileText } = p.data;
+        const color = tags.includes('visual') ? 'orange' : 'sky';
         const internal = link?.startsWith('/');
         return (
           <article class="proj" data-tags={tags.join('|')} style={`--c:var(--${color});--ink:var(--${color}-ink)`}>

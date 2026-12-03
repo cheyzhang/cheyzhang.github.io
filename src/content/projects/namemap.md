@@ -2,7 +2,6 @@
 title: namemap
 when: '2021'
 date: 2021-04-01
-color: mauve
 image: ../../assets/namemap.gif
 imageAlt: animated map of surname spread across china over time
 link: https://github.com/cheyzhang/namemap

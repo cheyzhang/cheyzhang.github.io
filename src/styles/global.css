@@ -6,6 +6,7 @@
   --mauve: #e3d4dc; --mauve-ink: #85566c;
   --good: #5a7354; --bad: #a5513f;
   --gold: #ebe4cb; --gold-ink: #7a6a2e;
+  --orange: #f4dcc6; --orange-ink: #b45f23;
   --pill: rgba(255,255,255,.6); --frame: #fff; --wrong: #f1dcd5;
   color-scheme: light;
 
@@ -24,6 +25,7 @@ html[data-theme='dark'] {
   --bg: #1b1a1f; --card: #25242a; --fg: #ecebf0; --muted: #a3a1aa; --line: #37353d;
   --good: #a3c69a; --bad: #e59b87;
   --gold: #3b3624; --gold-ink: #d8c88c;
+  --orange: #4a3020; --orange-ink: #f2ad78;
   --pill: rgba(255,255,255,.08); --frame: #ece8df; --wrong: #4a2f29;
   color-scheme: dark;
 }
@@ -36,6 +38,7 @@ html[data-theme='dark'] {
   --bg: #1b1a1f; --card: #25242a; --fg: #ecebf0; --muted: #a3a1aa; --line: #37353d;
   --good: #a3c69a; --bad: #e59b87;
   --gold: #3b3624; --gold-ink: #d8c88c;
+  --orange: #4a3020; --orange-ink: #f2ad78;
   --pill: rgba(255,255,255,.08); --frame: #ece8df; --wrong: #4a2f29;
   color-scheme: dark;
   }
@@ -209,9 +212,12 @@ dialog[open] { animation: pop .18s ease-out; }
 @keyframes burst { 0% { opacity: 1; transform: translate(-50%, 0) scale(.5); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), var(--dy)) rotate(var(--r)) scale(1.1); } }
 
 /* ---------- projects ---------- */
-.phead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 26px 0 16px; }
+.phead { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 26px 0 16px; }
 .phead h2 { margin: 0; font-family: var(--f-lat); font-weight: 600; font-size: 24px; }
 .phead h2 small { font-family: 'Noto Serif SC', serif; color: var(--muted); font-size: 15px; margin-left: 8px; font-weight: 700; }
+.psub { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 52ch; }
+.filters button.pf-tech:not([aria-pressed='true']) { color: var(--sky-ink); }
+.filters button.pf-visual:not([aria-pressed='true']) { color: var(--orange-ink); }
 .filters { display: flex; gap: 6px; flex-wrap: wrap; }
 .filters button { font-family: var(--f-meta); font-size: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 4px 11px; cursor: pointer; color: var(--muted); }
 .filters button[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }

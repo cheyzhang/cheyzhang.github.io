@@ -2,7 +2,6 @@
 title: untitled
 when: '2026'
 date: 2026-11-01
-color: mauve
 glyph: 村
 tileText: in development
 tags: [visual]

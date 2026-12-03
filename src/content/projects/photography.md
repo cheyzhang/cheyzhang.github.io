@@ -1,10 +1,9 @@
 ---
 title: photography
-when: '2026'
+when: ongoing
 date: 2026-11-15
-color: sage
 glyph: 照
-tileText: open the gallery
+tileText: in development
 link: /gallery
 linkLabel: open gallery
 tags: [visual]

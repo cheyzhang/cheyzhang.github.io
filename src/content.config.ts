@@ -9,7 +9,6 @@ const projects = defineCollection({
       title: z.string(),
       when: z.string(),
       date: z.coerce.date(), // used for sorting, newest first
-      color: z.enum(['sky', 'sage', 'clay', 'mauve']).default('sky'),
       image: image().optional(), // leave out to show a glyph tile
       imageAlt: z.string().default(''),
       link: z.string().optional(),

@@ -2,7 +2,6 @@
 title: dinnertime
 when: '2020'
 date: 2020-04-01
-color: clay
 glyph: 饭
 tileText: short documentary
 tags: [visual]

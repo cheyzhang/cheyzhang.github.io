@@ -2,7 +2,6 @@
 title: bilingual semantic networks
 when: 2021 — 2022
 date: 2022-05-01
-color: sage
 image: ../../assets/thesis_ex.png
 imageAlt: network graph of category words from the thesis
 link: https://dataspace.princeton.edu/handle/88435/dsp01mp48sc83w

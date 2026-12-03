@@ -2,7 +2,6 @@
 title: the cakery bakery
 when: '2021'
 date: 2021-05-01
-color: clay
 image: ../../assets/thecakerybakerygif.gif
 imageAlt: gameplay of cakes moving along a conveyor belt
 link: https://github.com/cheyzhang/thecakerybakery
